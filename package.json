@@ -1,0 +1,15 @@
+{
+  "name": "meet-audio-bot",
+  "version": "1.0.0",
+  "description": "Headless-display Google Meet audio capture bot for GitHub Codespaces",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "playwright": "^1.49.1"
+  }
+}
