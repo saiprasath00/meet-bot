@@ -26,4 +26,18 @@ pgrep -f "websockify.*6080" >/dev/null 2>&1 || nohup websockify --web=/usr/share
 pkill -f "node server.js" >/dev/null 2>&1 || true
 DISPLAY=:99 PULSE_SINK=meet_sink nohup node server.js > bot.log 2>&1 &
 
+# Automatically set Port 3000 visibility to public in GitHub Codespaces once listening
+if [ -n "${CODESPACE_NAME:-}" ] && command -v gh >/dev/null 2>&1; then
+  (
+    for _ in $(seq 1 30); do
+      if (echo >/dev/tcp/localhost/3000) >/dev/null 2>&1; then
+        if gh codespace ports visibility 3000:public -c "$CODESPACE_NAME" >/dev/null 2>&1; then
+          exit 0
+        fi
+      fi
+      sleep 2
+    done
+  ) >/tmp/port-visibility.log 2>&1 &
+fi
+
 echo "Meet Audio Bot started. API on :3000, noVNC on :6080"
